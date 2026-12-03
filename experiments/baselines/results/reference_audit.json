@@ -1,0 +1,17 @@
+{
+  "added_references": {
+    "zeng2022smoothnet": "https://arxiv.org/abs/2112.13715",
+    "pavllo2019video": "https://arxiv.org/abs/1811.11742",
+    "villegas2018neural": "https://arxiv.org/abs/1804.05653",
+    "rempe2021humor": "https://geometry.stanford.edu/projects/humor/",
+    "kocabas2020vibe": "https://arxiv.org/abs/1912.05656",
+    "li2021hybrik": "https://arxiv.org/abs/2011.14672",
+    "savitzky1964smoothing": "https://pubs.acs.org/doi/full/10.1021/ac60214a047",
+    "loper2015smpl": "https://smpl.is.tue.mpg.de/",
+    "mahmood2019amass": "https://amass.is.tue.mpg.de/",
+    "mehta2017vnect": "https://vcai.mpi-inf.mpg.de/projects/VNect/"
+  },
+  "verification": "Title, authors, venue/year and cited claim checked against publisher, author project or author-submitted arXiv pages.",
+  "total_cited_entries": 18,
+  "note": "These works were cited for context; no unperformed baseline comparison is claimed."
+}

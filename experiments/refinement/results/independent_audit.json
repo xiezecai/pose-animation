@@ -1,0 +1,14 @@
+{
+  "locked_hashes": "passed",
+  "independent_splits": [
+    60,
+    128,
+    64,
+    16
+  ],
+  "penn_nme_recomputed_rows": 192,
+  "penn_max_error": 0.0,
+  "mpi_raw_recomputed_subjects": 4,
+  "contact_shared_masks_and_lengths": "passed",
+  "display_samples": 108
+}

@@ -1,0 +1,7 @@
+{
+  "source": "experiments/refinement/output/locomotion.npz",
+  "max_endpoint_error_m": 4.3699520267782734e-07,
+  "frames_checked": 120,
+  "bone_count": 15,
+  "rigid_weighted_meshes": 28
+}

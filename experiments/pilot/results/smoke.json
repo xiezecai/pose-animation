@@ -1,0 +1,11 @@
+{
+  "mediapipe": "1.2.3",
+  "image_shape": [
+    360,
+    480,
+    3
+  ],
+  "detected_people": 1,
+  "elapsed_seconds_including_model_load": 2.206538294999973,
+  "note": "Integration preflight only; not included in paper metrics."
+}

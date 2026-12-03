@@ -1,0 +1,10 @@
+\balance
+\section{Joint mapping and evaluation details}
+For Penn Action, MediaPipe landmarks $(11,13,15,12,14,16,23,25,27,24,26,28)$ correspond to zero-based annotation indices $(2,4,6,1,3,5,8,10,12,7,9,11)$. The mapping was checked on front- and back-facing images. NME requires a visible annotated joint, a detected point and a positive finite box diagonal. The earlier test contains ten zero-diagonal boxes in clip 1825. These frames stay in motion evaluation. For MPI-INF-3DHP the same detector indices map to $(5,6,7,2,3,4,11,12,13,8,9,10)$. Reference pelvis is joint 14. The predicted pelvis is the midpoint of the hips. Development MPJPE for raw/CGTR is 154.13/152.85 mm on TS1 and 119.63/118.50 mm on TS5.
+
+Designed pelvis--chest and chest--head lengths are 0.48 and 0.25 model units. Shoulder offsets, upper arms and forearms measure 0.20, 0.30 and 0.26. Hip offsets, thighs and shanks measure 0.13, 0.43 and 0.43. In the prior-fusion experiment, observation weight is the global strength times median visibility divided by $1+(\mathrm{CV}/0.1)^2$. Strength ranges over $0,0.1,0.25,0.5,1$.
+
+\section{Temporal controls and uncertainty}
+The box mean over five valid interior samples has response $H(\omega)=(1+2\cos\omega+2\cos2\omega)/5$. It preserves constant position and attenuates frame-alternating noise to one fifth of its amplitude. The Gaussian and quadratic baselines use $\sigma=1.2$ frames. EMA uses $\alpha=0.8$. The standard One Euro baseline uses minimum cutoff 4 and speed coefficient 5. Its predictive variant uses cutoff 2, coefficient 1 and a coordinate correction capped at 0.05. These settings are fixed before the 96-clip comparison.
+
+Paired intervals use clip-level resampling and are unadjusted for multiple comparisons. For the 96-clip study an independent audit checks the 960 method--clip rows. For the 64-clip study it independently reproduces NME for raw, Box and CGTR in 192 rows. The code archive contains per-clip metrics, frozen split identifiers, parameter sweeps, peak-time errors and contact denominators.

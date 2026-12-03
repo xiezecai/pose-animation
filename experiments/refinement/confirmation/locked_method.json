@@ -1,0 +1,25 @@
+{
+  "selection": "development only; moderate hysteresis .4; event drop .4 recovery1; report long-gap rig tradeoff",
+  "contact": {
+    "enter": 0.25,
+    "leave": 0.4,
+    "height": 0.08,
+    "release_frames": 3
+  },
+  "event": {
+    "drop": 0.4,
+    "recovery": 1
+  },
+  "seed": 20261205,
+  "excluded": 252,
+  "clips": 16,
+  "frames": 1133,
+  "sample_size": "4 per action because only4 unused official test jumping-jacks clips remain; fixed before inference",
+  "evaluation": "natural NME and rigvariation; common syntheticcorruption0,1,3,7; common contact masks, original-mask slip, pose displacement, lengtherror; all outcomes",
+  "sha256": {
+    "experiments/refinement/src/contact_refine.py": "957a0b15b69393999b58b51aaa095c11e79c3b7148f5fdd7fb8d44e93736c48b",
+    "experiments/refinement/src/refine_motion.py": "7a87854d79765a8662b447dc802c885bdd684d3c7e057506eab27005d8efde5f",
+    "experiments/refinement/src/refine.py": "b49bb165db160886a8f8170803d9e8b5b6b17ca471f01413aa7d837904f2ec02",
+    "experiments/refinement/confirmation/splits.json": "676c826a42b5cc4768a036a02a60fc0401d5d431a4fb715c3e56941aac1f6c8c"
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "1129",
+    "emitted": 28,
+    "missing": 0,
+    "max_error": 8.326672684688674e-16
+  },
+  {
+    "id": "1056",
+    "emitted": 28,
+    "missing": 0,
+    "max_error": 2.55351295663786e-15
+  },
+  {
+    "id": "1135",
+    "emitted": 30,
+    "missing": 30,
+    "max_error": null
+  },
+  {
+    "id": "1126",
+    "emitted": 29,
+    "missing": 0,
+    "max_error": 1.4988010832439613e-15
+  },
+  {
+    "id": "1886",
+    "emitted": 115,
+    "missing": 0,
+    "max_error": 6.716849298982197e-15
+  },
+  {
+    "id": "1690",
+    "emitted": 140,
+    "missing": 3,
+    "max_error": 6.827871601444713e-15
+  },
+  {
+    "id": "1697",
+    "emitted": 64,
+    "missing": 0,
+    "max_error": 4.690692279041286e-15
+  },
+  {
+    "id": "1705",
+    "emitted": 86,
+    "missing": 0,
+    "max_error": 3.774758283725532e-15
+  },
+  {
+    "id": "2185",
+    "emitted": 64,
+    "missing": 40,
+    "max_error": 3.3306690738754696e-16
+  },
+  {
+    "id": "2247",
+    "emitted": 63,
+    "missing": 0,
+    "max_error": 3.774758283725532e-15
+  },
+  {
+    "id": "2326",
+    "emitted": 50,
+    "missing": 0,
+    "max_error": 2.3037127760972e-15
+  },
+  {
+    "id": "2146",
+    "emitted": 47,
+    "missing": 0,
+    "max_error": 6.8833827526759706e-15
+  },
+  {
+    "id": "0095",
+    "emitted": 74,
+    "missing": 0,
+    "max_error": 1.2212453270876722e-15
+  },
+  {
+    "id": "0027",
+    "emitted": 113,
+    "missing": 9,
+    "max_error": 5.474787290182803e-15
+  },
+  {
+    "id": "0029",
+    "emitted": 114,
+    "missing": 0,
+    "max_error": 3.876066134722578e-14
+  },
+  {
+    "id": "0156",
+    "emitted": 56,
+    "missing": 0,
+    "max_error": 5.745404152435185e-15
+  }
+]

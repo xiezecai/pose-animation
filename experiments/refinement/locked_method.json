@@ -1,0 +1,24 @@
+{
+  "method": "CGTR",
+  "parameters": {
+    "sigma": 4.0,
+    "power": 0.5,
+    "protect": 1.0,
+    "history": 3
+  },
+  "selection": "Development-only compromise improving both NME and target-rig variation relative to box5; protect and causal confidence stabilization retained.",
+  "penn_final_clips": 64,
+  "penn_final_frames": 4045,
+  "mpi_final_subjects": [
+    "TS2",
+    "TS3",
+    "TS4",
+    "TS6"
+  ],
+  "mpi_protocol": "common12 root-relative annot3 MPJPE; official valid frames; adjacent-valid-pair MPJVE in mm/frame. Sparse sequences additionally report interval-normalized displacement error separately.",
+  "sha256": {
+    "experiments/refinement/src/refine.py": "b49bb165db160886a8f8170803d9e8b5b6b17ca471f01413aa7d837904f2ec02",
+    "experiments/refinement/splits.json": "59034ea0703bfde677186768e0d0c4cdfe125192d334ae3746229e1bbdb50368",
+    "experiments/refinement/mpi3dhp_subset.json": "213100167c0f992766ad1e95383bde08122fde8d73d7e929e6f4ed59c4e025db"
+  }
+}

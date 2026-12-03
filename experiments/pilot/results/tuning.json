@@ -1,0 +1,169 @@
+{
+  "selected": {
+    "ema": {
+      "alpha": 0.8
+    },
+    "one_euro": {
+      "mincutoff": 4.0,
+      "beta": 5.0
+    }
+  },
+  "trials": [
+    {
+      "method": "ema",
+      "params": {
+        "alpha": 0.2
+      },
+      "nme": 0.08151992890992754
+    },
+    {
+      "method": "ema",
+      "params": {
+        "alpha": 0.4
+      },
+      "nme": 0.06828935079133779
+    },
+    {
+      "method": "ema",
+      "params": {
+        "alpha": 0.6
+      },
+      "nme": 0.06359835434434825
+    },
+    {
+      "method": "ema",
+      "params": {
+        "alpha": 0.8
+      },
+      "nme": 0.06171742656961504
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 0.5,
+        "beta": 0.0
+      },
+      "nme": 0.10027556783361863
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 0.5,
+        "beta": 0.2
+      },
+      "nme": 0.09789890960591165
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 0.5,
+        "beta": 1.0
+      },
+      "nme": 0.09080668163822457
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 0.5,
+        "beta": 5.0
+      },
+      "nme": 0.07668279115627784
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 1.0,
+        "beta": 0.0
+      },
+      "nme": 0.08492600406188916
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 1.0,
+        "beta": 0.2
+      },
+      "nme": 0.08384024286596997
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 1.0,
+        "beta": 1.0
+      },
+      "nme": 0.08041779471756937
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 1.0,
+        "beta": 5.0
+      },
+      "nme": 0.07254082120943091
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 2.0,
+        "beta": 0.0
+      },
+      "nme": 0.07333707471000538
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 2.0,
+        "beta": 0.2
+      },
+      "nme": 0.07296644837967681
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 2.0,
+        "beta": 1.0
+      },
+      "nme": 0.07172512449964995
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 2.0,
+        "beta": 5.0
+      },
+      "nme": 0.06833701557403425
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 4.0,
+        "beta": 0.0
+      },
+      "nme": 0.06652382753989224
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 4.0,
+        "beta": 0.2
+      },
+      "nme": 0.06642995634089875
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 4.0,
+        "beta": 1.0
+      },
+      "nme": 0.06609401418539175
+    },
+    {
+      "method": "one_euro",
+      "params": {
+        "mincutoff": 4.0,
+        "beta": 5.0
+      },
+      "nme": 0.06498861138447747
+    }
+  ]
+}

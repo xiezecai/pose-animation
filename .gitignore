@@ -1,0 +1,32 @@
+# Python environments and caches
+.venv/
+.env/
+__pycache__/
+*.py[cod]
+# External datasets and annotations
+/data/*
+!/data/manifest.json
+/experiments/pilot/results/cache/
+/experiments/pilot/results/animations/
+/experiments/baselines/results/cache/
+/experiments/baselines/results/final_test/animations/
+/experiments/refinement/results/cache/
+/experiments/refinement/results/final/animations/
+/experiments/refinement/results/mpi3dhp/
+/experiments/refinement/confirmation/results/
+# Build intermediates
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/paper/main.pdf
+/paper/preview/
+/output/pdf_review/
+/tmp/
+*.blend1
+.DS_Store
+Thumbs.db

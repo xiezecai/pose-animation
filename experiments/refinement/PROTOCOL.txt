@@ -1,0 +1,11 @@
+Refinement protocol, started 2026-12-02.
+Primary method development: baseline validation and previously evaluated data are development only.
+Reserve fresh Penn Action official-test clips disjoint from every pilot or baseline clip before final inference.
+Freeze refinement hyperparameters before new final evaluation. Report failures and trade-offs.
+Refinement working name: Confidence-Gated Trajectory Refinement (CGTR); name describes an operator, not a novelty claim.
+Compare raw, box, Gaussian, confidence-weighted, confidence+occlusion protection under identical two-frame buffering.
+Bone experiments separate temporal length drift from subject-proportion error. Fixed-length FK and frozen subject lengths both have zero temporal drift by construction; do not fabricate a difference. Include unconstrained estimated lengths and framewise adaptive lengths as informative controls.
+Contact/root experiments evaluate estimated contacts and slip, with stationary-root and unlocked integration controls. Contact integration alone cannot establish accurate global locomotion; evaluate against available reference when feasible.
+MPI-INF-3DHP: use official resources and current corrected annotations. Separate development/calibration subjects from final subjects; report common-joint root-relative MPJPE and velocity error with units and actual timestamps/FPS provenance.
+Timing: distinguish processing, submission-to-display, and physical capture-to-photon latency. Do not label timing to render submission as physical display latency.
+Paper <=8 main pages; appendices carry details. Preserve previous deliverables.

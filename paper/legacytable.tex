@@ -1,0 +1,14 @@
+\begin{table}[t]\centering\small
+\caption{\textbf{Choosing the temporal baseline.} Earlier frozen test, 96 clips. The buffer counts future frames. Variation is in degrees/frame$^2$.}\label{tab:legacy}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrr@{}}\toprule
+Method & Buffer & NME (\%) & PCK (\%) & Var. \\\midrule
+Raw & 0 & 6.335 & 75.90 & 15.929 \\
+EMA & 0 & 6.370 & 75.25 & 12.991 \\
+One Euro & 0 & 6.648 & 71.06 & 11.304 \\
+Predictive & 0 & 6.318 & 75.83 & 12.690 \\
+Gaussian (3) & 1 & 6.236 & 76.08 & 7.725 \\
+Gaussian (5) & 2 & 6.198 & 76.06 & 6.123 \\
+Median (5) & 2 & 6.229 & 76.08 & 12.556 \\
+Quadratic (5) & 2 & 6.305 & 75.76 & 10.095 \\
+Box (5) & 2 & 6.186 & 75.76 & 5.514 \\
+Box + limits & 2 & 6.186 & 75.76 & 5.444 \\ \bottomrule\end{tabular}\end{table}

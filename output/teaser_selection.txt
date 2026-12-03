@@ -1,0 +1,1 @@
+Left: Penn Action 2143 frames [np.int64(11), np.int64(30), np.int64(49)]. Right: independent TS1 walking clip, longest detected stance, segment frames 2..11, ankle 11, source image 960 matches the solid final skeletons. Same CGTR local poses in both contact variants; fixed root aligned at contact onset.

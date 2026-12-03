@@ -1,0 +1,47 @@
+\section{3D pose accuracy and skeletal animation}
+\paragraph{Accuracy in metric space.}
+Table~\ref{tab:three} compares the same temporal operators against 3D references. Figure~\ref{fig:metric} shows the spatial residuals before retargeting. On the development segments, raw/CGTR MPJPE is 154.13/152.85\,mm for TS1 and 119.63/118.50\,mm for TS5. The effect changes with the test subject. CGTR improves over raw by roughly 4\,mm on TS3 but increases error by 1.05\,mm on TS2. On TS6, the error in adjacent-frame joint increments falls from 22.01 to 17.22\,mm/frame, close to the box result of 17.19. The 3D study thus supports a velocity benefit on the one sequence with dense valid labels. Differences in absolute position error between subjects are much larger than differences between the five-frame methods.
+
+\begin{figure*}[t]\centering\includegraphics[width=.95\textwidth]{figures/geometry.pdf}
+\caption{\textbf{Two controls for geometric accuracy.} (a) Length error against eight annotated limb segments, measured after calibration. (b) Slip on fourteen confirmation clips with eligible contacts. Gray points use root integration and teal points add leg correction. Each pair shares a contact mask.}\label{fig:geometry}\end{figure*}
+\begin{table}[t]\centering\small
+\caption{\textbf{Root-relative 3D error.} MPJPE in mm for four held-out 100-frame segments. Parentheses give officially valid pose counts. The final column gives TS6 velocity error in mm/frame over 99 adjacent pairs.}\label{tab:three}
+\setlength{\tabcolsep}{2.9pt}\begin{tabular}{@{}lrrrrr@{}}\toprule
+&\multicolumn{4}{c}{MPJPE $\downarrow$} & MPJVE\\\cmidrule(lr){2-5}
+&TS2 (10)&TS3 (10)&TS4 (8)&TS6 (100)&TS6\\\midrule
+Raw&118.73&201.44&203.49&134.43&22.01\\
+Gaussian&119.31&197.96&202.56&133.23&18.00\\
+Box&119.85&197.39&202.17&132.70&17.19\\
+CGTR&119.79&197.42&202.12&132.73&17.22\\\bottomrule
+\end{tabular}\end{table}
+
+
+
+\paragraph{Stable lengths versus accurate proportions.}
+Temporal processing is fixed at Box (5) on the 64-clip set to isolate the effect of retargeting. The incoming segments have a mean absolute temporal deviation of 0.0180 model units, a mean temporal standard deviation of 0.0236 and a relative deviation of 7.95\%. Framewise retargeting passes these fluctuations through to the character. Fixed design lengths and a single subject-calibrated skeleton both reduce drift to floating-point precision.
+
+\begin{figure*}[t]\centering\includegraphics[width=.98\textwidth]{figures/walking.pdf}
+\caption{\textbf{Walking reconstruction in Blender.} Four samples from the same 120-frame development sequence, rendered with a stationary camera. The trace shows the estimated horizontal root path in model units. At each foot release, a three-frame blend returns control to the observed leg.}\label{fig:walking}\end{figure*}
+The 3D references distinguish these two constant-length choices (Fig.~\ref{fig:geometry}a). After a thirty-frame calibration interval, fixed lengths give 6.69--10.22\% relative error on the four test subjects. Calibrated lengths give 15.12--17.11\%. A further variant blends visibility-weighted observed lengths with the prior and reduces observation weight for unstable segments. Across five blending strengths, the best equal-subject development mean occurs at zero observation weight (7.47\%). At strength 0.25, TS5 improves from 6.99\% to 6.58\%, but TS1 worsens from 7.94\% to 9.39\%. A stable monocular scale bias survives temporal calibration.
+
+
+
+\paragraph{From root integration to independent foot anchors.}
+Using the same calibrated skeletons and contact flags, a stationary root yields slip on 94.63\% of eligible stance transitions. Canceling average stance-foot displacement through root translation reduces that fraction to 18.47\%. Fitting the root to historical anchors gives 22.19\%. Both ankles can be in contact while their relative positions disagree with the stored anchors. One translation cannot satisfy both. The detector covers 22.63\% of frames on average, with 11.05 persistent foot transitions per clip.
+
+On development clips, increasing the exit-speed threshold from 0.25 to 0.40 and 0.60 units/s raises contact coverage from 17.2\% to 22.4\% and 28.6\%. At 0.40, the leg solve reduces thresholded slip from 23.32\% to 0.23\% with mean joint displacement of 0.00021 model units. The middle threshold and three-frame release are frozen for confirmation. On the separate sixteen-clip confirmation, coverage is 26.12\%. Fourteen clips have measurable stance transitions. Among them the mean slip fraction falls from 40.56\% to zero under the hysteretic mask, with residual stance speed of 0.000619 units/s. Scoring the same output with the original detector yields 51.04\% versus 12.51\% (Fig.~\ref{fig:geometry}b). The corresponding mean joint displacement is 0.000233 units and angular variation rises from 5.973 to 5.986.
+
+
+\paragraph{Checking the rendered character.}
+The walking sequence in Fig.~\ref{fig:walking} has 27 detected contact frames and a net root displacement of 0.678 model units. After inverse kinematics, bone rotations are recomputed and Blender's evaluated world-space endpoints are compared with the numerical target on all 120 frames. Maximum disagreement is $4.37\times10^{-7}$ model units. This verifies the exported world-space pose.
+
+\section{Display latency}
+\begin{figure}[t]\centering\includegraphics[width=.96\linewidth]{figures/latency.pdf}
+\caption{\textbf{Response time during 30 Hz replay.} Each sample follows a source frame from decoding to the corresponding buffered display swap. Horizontal lines show the median and 95th percentile of 108 measurements.}\label{fig:latency}\end{figure}
+Early profiling on the 96-clip study gives 16.59\,ms/frame for estimation and 1.56\,ms/frame for filtering and retargeting. These times omit the wait for future frames. The full display path is measured in a paced 30\,Hz replay with a synchronized 800-by-600 OpenGL window. Timing begins immediately before decoding the source frame and ends when the swap for its reconstructed pose returns. The system uses an Intel Core i5-11400H. Although an RTX 3050 Laptop GPU (4\,GB) is installed, OpenGL reports the llvmpipe software renderer.
+
+A diagnostic version that repeatedly reprocesses the complete history, including contacts and leg correction, takes 357.2\,ms at the median. Keeping the five observations and causal confidence and contact states reduces the full-loop median to \textbf{88.0\,ms}, with a 90.0\,ms 95th percentile over 108 samples (Fig.~\ref{fig:latency}). Two future frames account for 66.7\,ms at the nominal input rate. On 314 emitted 3D-sequence frames, streamed and batch positions agree within $1.1\times10^{-14}$ units. A further 1,101 confirmation outputs include 82 missing poses and agree within $10^{-8}$ units with identical detection masks. Camera exposure and physical panel scanout lie outside this software endpoint.
+
+\balance
+\section{Conclusion}
+The measurements locate the largest correctable errors at different stages. Under a two-frame budget, box averaging captures most of the gain in image fidelity. CGTR gives a further reduction in target angular variation and has a clear advantage over a matched Gaussian filter. The 3D measurements favor fixed design proportions over direct monocular calibration. At the feet, root integration removes much of the slide, and a reachable correction for each leg reduces it further at the same contact coverage. For deployment, the remaining trade-offs are concentrated in long tracking failures, the two-frame wait and movement during intervals with no detected stance.

@@ -1,0 +1,10 @@
+{
+  "source": "TS1_walking",
+  "frames": 120,
+  "contact_frames": 27,
+  "quaternion_endpoint_error": 2.220446049250313e-16,
+  "root_displacement": 0.6779871175767712,
+  "contact_pairs": 20,
+  "slip_fraction": 0.0,
+  "contact_speed": 3.466036112260891e-16
+}

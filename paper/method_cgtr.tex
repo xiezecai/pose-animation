@@ -1,0 +1,52 @@
+\section{From pose estimates to skeletal motion}
+\label{sec:method}
+CGTR processes image landmarks and root-relative source joints with a two-frame buffer. It combines a short temporal kernel, a causally stabilized reliability signal and a support-dependent correction. The estimator is a pretrained MediaPipe Full Pose Landmarker with one-person video tracking. Its image coordinates support annotation-based evaluation; its world landmarks drive a fifteen-joint character.
+
+\subsection{Confidence stabilization and refinement}
+Let $\mathbf x_{t,j}$ be the observation and $v_{t,j}$ its visibility score. The score is stabilized before use as a temporal weight:
+\begin{align}
+ c_{t,j}&=(1-1/h)c_{t-1,j}+\max(v_{t,j},\epsilon)/h,\\
+ w_{t,s,j}&=\exp[-(s-t)^2/(2\sigma^2)]c_{s,j}^{\gamma}.
+\end{align}
+Scores are clipped to $[\epsilon,1]$; initialization uses the first clipped score. For the truncated five-frame window $W_t$, define the unweighted estimate $\mathbf b_{t,j}$, weighted estimate $\mathbf a_{t,j}$ and support $q_{t,j}$:
+\begin{align}
+\mathbf b_{t,j}&=|W_t|^{-1}\sum_{s\in W_t}\mathbf x_{s,j},\\
+\mathbf a_{t,j}&=\frac{\sum_{s\in W_t}w_{t,s,j}\mathbf x_{s,j}}{\sum_{s\in W_t}w_{t,s,j}},\quad
+q_{t,j}=|W_t|^{-1}\sum_{s\in W_t}c_{s,j},\\
+\hat{\mathbf x}_{t,j}&=\mathbf b_{t,j}+q_{t,j}(\mathbf a_{t,j}-\mathbf b_{t,j}).
+\end{align}
+Low support shrinks the confidence-dependent correction toward the unweighted estimate. This continuous fallback avoids the abrupt per-joint bypass used in the first development variant. If any observation in the window is nonfinite, the original frame is retained.  Final parameters are $h=3$, $\epsilon=0.15$, $\gamma=0.5$ and $\sigma=4$ frames. The support gate is evaluated separately through an ablation that sets $q=1$.
+
+The finite window uses observations through $t+2$. At nominal 30 Hz, buffering contributes 66.7 ms. Confidence stabilization uses past observations only, so it does not extend the future support. Truncated end windows are flushed when the clip ends. Constant signals are preserved. Each emitted position depends on at most two future observations.
+
+\subsection{Skeleton and proportional retargeting}
+\begin{figure}[t]\centering\includegraphics[width=.94\linewidth]{figures/hierarchy.pdf}
+\caption{\textbf{Target hierarchy.} Arrows follow the parent-to-child transform. The pelvis sets the root, and elbow and knee labels give the allowed flexion. The pose is schematic.}\label{fig:tree}\end{figure}
+Model coordinates $(x,y,z)$ become $(x,-z,-y)$ and are centered at the hip midpoint. The target tree (Fig.~\ref{fig:tree}) contains a pelvis, chest, head, two shoulder--elbow--wrist chains and two hip--knee--ankle chains. Pelvis and chest use landmark midpoints. Segment visibility is inherited conservatively from the corresponding landmarks.
+
+Each filtered source segment defines a unit direction $\mathbf d_{t,j}$. Its world frame $R_{t,j}$ aligns the longitudinal axis with that direction and projects the preceding transverse axis into the new orthogonal plane. Local rotations and target endpoints follow
+\begin{align}
+R^{\mathrm{local}}_{t,j}&=R_{t,\pi(j)}^\top R_{t,j},\\
+\mathbf p_{t,j}&=\mathbf p_{t,\pi(j)}+\ell_jR_{t,j}(0,0,1)^\top.
+\end{align}
+Rotations are stored as sign-consistent unit quaternions. Elbow and knee flexion are capped at $150^\circ$ and $155^\circ$ in the observed bending plane. The target lengths can be fixed design values, framewise estimates, or the median of the first thirty finite observed frames. The last option adapts proportions while keeping them constant during subsequent animation. Length drift and agreement with true body proportions are evaluated separately.
+
+\subsection{Contact-conditioned root integration}
+For each ankle, a candidate contact requires root-relative speed below 0.25 units/s and height within 0.08 units of the lower ankle. These thresholds use the nominal 30 Hz convention. With contacts persisting across two frames, root displacement cancels the mean local stance-foot displacement:
+\begin{equation}
+\Delta\mathbf r_t=-|C_t|^{-1}\sum_{j\in C_t}(\mathbf p_{t,j}-\mathbf p_{t-1,j}).
+\end{equation}
+During intervals without a persistent contact, the preceding root velocity is propagated. Global target positions are $\mathbf y_{t,j}=\mathbf r_t+\mathbf p_{t,j}$. A historical-anchor baseline fixes each foot's world position at contact onset and solves root translation from those anchors. When two stance anchors conflict, averaging their translation corrections distributes the residual between the feet.
+
+The estimated trajectory is relative to its initial root and heading.  Root translation moves the armature as a whole, while local rotations articulate its limbs.
+
+\subsection{Hysteretic contact and leg correction}
+The refined contact detector keeps the entry speed threshold at 0.25 units/s and uses an exit threshold of 0.40 units/s. The height tolerance increases from 0.08 to 0.12 units while contact persists. On contact entry, each ankle stores its world-space anchor. Root integration first cancels the mean stance displacement; a subsequent analytical leg correction resolves the remaining difference between each ankle and its own anchor.
+
+Let $\mathbf h$ be the hip, $\mathbf a$ the ankle anchor, and $u,v$ the thigh and shank lengths. Define $d=\|\mathbf a-\mathbf h\|$, clipped to the leg's reachable interval and the configured knee-flexion limit. With $\mathbf e=(\mathbf a-\mathbf h)/\|\mathbf a-\mathbf h\|$ and the original knee's normalized transverse direction $\mathbf n$, the corrected knee and ankle are
+\begin{align}
+ b&=(u^2-v^2+d^2)/(2d),\\
+ \mathbf k'&=\mathbf h+b\mathbf e+\sqrt{u^2-b^2}\mathbf n,\\
+ \mathbf a'&=\mathbf h+d\mathbf e.
+\end{align}
+The correction preserves both segment lengths and their bending plane. On release, the prior foot correction fades over three frames. Corrected local quaternions are recomputed from the resulting directions and verified against exported endpoints.

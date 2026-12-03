@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "clips": 96,
+  "frames": 6777,
+  "rows": 960,
+  "invalid_box_frames": {
+    "1825": 10
+  },
+  "split_and_configs_match_lock": true,
+  "recomputed": "all NME/PCK/coverage from cached input and frozen methods",
+  "bone_and_constraint_checks": "all rows passed"
+}

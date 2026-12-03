@@ -1,0 +1,258 @@
+{
+  "status": "passed",
+  "tune_sequences": 12,
+  "test_sequences": 48,
+  "test_frames": 3484,
+  "metric_rows": 192,
+  "checks": [
+    "disjoint selection splits",
+    "all manifest caches present",
+    "frame/landmark dimensions",
+    "independent NME/PCK/coverage recomputation for every method and clip",
+    "fixed bone lengths in all exported animations",
+    "all constrained elbow/knee flexion limits",
+    "identical 2D predictions for One Euro and Constrained"
+  ],
+  "sequences": [
+    {
+      "id": "1044",
+      "frames": 29,
+      "passed": true
+    },
+    {
+      "id": "1054",
+      "frames": 36,
+      "passed": true
+    },
+    {
+      "id": "1067",
+      "frames": 32,
+      "passed": true
+    },
+    {
+      "id": "1068",
+      "frames": 35,
+      "passed": true
+    },
+    {
+      "id": "1070",
+      "frames": 28,
+      "passed": true
+    },
+    {
+      "id": "1071",
+      "frames": 36,
+      "passed": true
+    },
+    {
+      "id": "1076",
+      "frames": 26,
+      "passed": true
+    },
+    {
+      "id": "1079",
+      "frames": 32,
+      "passed": true
+    },
+    {
+      "id": "1093",
+      "frames": 30,
+      "passed": true
+    },
+    {
+      "id": "1099",
+      "frames": 32,
+      "passed": true
+    },
+    {
+      "id": "1122",
+      "frames": 32,
+      "passed": true
+    },
+    {
+      "id": "1127",
+      "frames": 31,
+      "passed": true
+    },
+    {
+      "id": "1754",
+      "frames": 173,
+      "passed": true
+    },
+    {
+      "id": "1755",
+      "frames": 90,
+      "passed": true
+    },
+    {
+      "id": "1790",
+      "frames": 64,
+      "passed": true
+    },
+    {
+      "id": "1791",
+      "frames": 67,
+      "passed": true
+    },
+    {
+      "id": "1794",
+      "frames": 102,
+      "passed": true
+    },
+    {
+      "id": "1800",
+      "frames": 147,
+      "passed": true
+    },
+    {
+      "id": "1812",
+      "frames": 132,
+      "passed": true
+    },
+    {
+      "id": "1833",
+      "frames": 157,
+      "passed": true
+    },
+    {
+      "id": "1834",
+      "frames": 62,
+      "passed": true
+    },
+    {
+      "id": "1844",
+      "frames": 153,
+      "passed": true
+    },
+    {
+      "id": "1849",
+      "frames": 127,
+      "passed": true
+    },
+    {
+      "id": "1885",
+      "frames": 91,
+      "passed": true
+    },
+    {
+      "id": "2141",
+      "frames": 73,
+      "passed": true
+    },
+    {
+      "id": "2150",
+      "frames": 78,
+      "passed": true
+    },
+    {
+      "id": "2181",
+      "frames": 58,
+      "passed": true
+    },
+    {
+      "id": "2187",
+      "frames": 72,
+      "passed": true
+    },
+    {
+      "id": "2188",
+      "frames": 71,
+      "passed": true
+    },
+    {
+      "id": "2267",
+      "frames": 52,
+      "passed": true
+    },
+    {
+      "id": "2268",
+      "frames": 55,
+      "passed": true
+    },
+    {
+      "id": "2269",
+      "frames": 56,
+      "passed": true
+    },
+    {
+      "id": "2278",
+      "frames": 56,
+      "passed": true
+    },
+    {
+      "id": "2289",
+      "frames": 59,
+      "passed": true
+    },
+    {
+      "id": "2318",
+      "frames": 63,
+      "passed": true
+    },
+    {
+      "id": "2321",
+      "frames": 71,
+      "passed": true
+    },
+    {
+      "id": "0035",
+      "frames": 108,
+      "passed": true
+    },
+    {
+      "id": "0056",
+      "frames": 61,
+      "passed": true
+    },
+    {
+      "id": "0069",
+      "frames": 58,
+      "passed": true
+    },
+    {
+      "id": "0076",
+      "frames": 113,
+      "passed": true
+    },
+    {
+      "id": "0077",
+      "frames": 78,
+      "passed": true
+    },
+    {
+      "id": "0078",
+      "frames": 100,
+      "passed": true
+    },
+    {
+      "id": "0079",
+      "frames": 108,
+      "passed": true
+    },
+    {
+      "id": "0086",
+      "frames": 74,
+      "passed": true
+    },
+    {
+      "id": "0103",
+      "frames": 68,
+      "passed": true
+    },
+    {
+      "id": "0135",
+      "frames": 53,
+      "passed": true
+    },
+    {
+      "id": "0163",
+      "frames": 68,
+      "passed": true
+    },
+    {
+      "id": "0166",
+      "frames": 87,
+      "passed": true
+    }
+  ]
+}

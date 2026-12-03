@@ -1,0 +1,7 @@
+{
+  "source": "results/animations/2267_constrained.npz",
+  "max_endpoint_error_m": 3.891725190368704e-07,
+  "frames_checked": 52,
+  "bone_count": 15,
+  "rigid_weighted_meshes": 28
+}

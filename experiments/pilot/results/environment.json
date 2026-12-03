@@ -1,0 +1,11 @@
+{
+  "python": "3.14.9",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "mediapipe": "1.2.3",
+  "opencv": "5.1.0",
+  "numpy": "2.5.5",
+  "model_sha256": "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad",
+  "assumed_fps": 30,
+  "inference_device": "CPU",
+  "note": "Sequence images lack source timestamps; 30 Hz is a processing convention, not measured capture FPS."
+}

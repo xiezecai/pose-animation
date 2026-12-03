@@ -1,0 +1,32 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{times,graphicx,amsmath,amssymb,booktabs,xcolor,balance,placeins}
+\usepackage[breaklinks,colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={From 2D and 3D Human Pose to Skeletal Character Animation},pdfauthor={Zecai Xie}}
+\def\confName{Course Research Project}\def\confYear{2026}
+\setcounter{dbltopnumber}{2}\renewcommand{\dbltopfraction}{.92}\renewcommand{\textfraction}{.06}
+\title{From 2D and 3D Human Pose to Skeletal Character Animation\\Confidence Refinement and Contact-Constrained Skeletal Motion}
+\author{Zecai Xie\\{\tt\small xiezecai03@qq.com}}
+\begin{document}
+\raggedbottom
+\twocolumn[{\maketitle\vspace{-1.5em}
+\begin{center}
+\includegraphics[width=.97\textwidth]{figures/overview.pdf}\\[-.15em]
+\parbox{.96\textwidth}{\small\textbf{Figure 1. From video poses to stable skeletal animation.} (a) Three synchronized frames from Penn Action serve 2143 and their CGTR-driven skeletons, with fixed crops and viewpoint. (b) Input frame 960 from a separate TS1 walking segment and its fixed-root and contact-corrected reconstructions, using the same CGTR poses. Faded poses and ankle circles show the longest detected stance; the curves measure foot displacement from contact onset.}
+\end{center}\vspace{.45em}}]
+\setcounter{figure}{1}
+\begin{abstract}
+The pipeline maps monocular 2D and 3D poses to a fifteen-joint character with two-frame buffering. Confidence-gated trajectory refinement (CGTR) weights observations by visibility. Joint limits constrain articulation; ankle contacts guide root translation and leg correction. On 64 unseen Penn Action clips, CGTR reduces normalized keypoint error from 4.464\% to 4.295\% and target angular variation by 68.2\% from raw. Against five-frame averaging, only continuity improves conclusively. On MPI-INF-3DHP, MPJPE spans 119.79--202.12\,mm across four subjects. On the densely annotated subject, MPJVE falls from 22.01 to 17.22\,mm/frame. On sixteen additional clips, foot correction reduces thresholded stance slip from 40.6\% to zero at matched contact coverage. Median buffered display latency is 88.0\,ms. Code: \href{https://github.com/xiezecai/pose-animation}{github.com/xiezecai/pose-animation}.
+\end{abstract}
+\input{opening}
+\input{method_cgtr}
+\input{evaluation}
+\input{findings}
+\input{character}
+\FloatBarrier
+\label{main:end}
+\clearpage\balance
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{references}}
+\clearpage\nobalance\appendix
+\input{appendix}
+\end{document}

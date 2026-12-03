@@ -1,0 +1,95 @@
+{
+  "locked_at_utc": "2026-12-01T16:33:46.120184+00:00",
+  "primary": "complete",
+  "configs": {
+    "raw": {
+      "kind": "raw",
+      "delay": 0
+    },
+    "ema": {
+      "kind": "ema",
+      "alpha": 0.8,
+      "delay": 0
+    },
+    "one_euro": {
+      "kind": "one_euro",
+      "mincutoff": 4.0,
+      "beta": 5.0,
+      "delay": 0
+    },
+    "predictive": {
+      "kind": "predictive",
+      "mincutoff": 2.0,
+      "beta": 1.0,
+      "lead": 1.0,
+      "delay": 0
+    },
+    "mean5": {
+      "kind": "mean",
+      "radius": 2,
+      "delay": 2
+    },
+    "median5": {
+      "kind": "median",
+      "radius": 2,
+      "delay": 2
+    },
+    "quadratic5": {
+      "kind": "window",
+      "radius": 2,
+      "sigma": 1.2,
+      "blend": 1.0,
+      "adaptive": false,
+      "order": 2,
+      "delay": 2
+    },
+    "gaussian3": {
+      "kind": "window",
+      "radius": 1,
+      "sigma": 1.2,
+      "blend": 1.0,
+      "adaptive": false,
+      "order": 0,
+      "delay": 1
+    },
+    "gaussian5": {
+      "kind": "window",
+      "radius": 2,
+      "sigma": 1.2,
+      "blend": 1.0,
+      "adaptive": false,
+      "order": 0,
+      "delay": 2
+    },
+    "complete": {
+      "kind": "mean",
+      "radius": 2,
+      "delay": 2,
+      "constraint": true
+    }
+  },
+  "selection_reason": "On 32 validation clips, five-frame mean had lowest NME and angular error and best continuity among tested temporal baselines. Add fixed flexion projection for structural validity. No new filtering algorithm is claimed.",
+  "target_setting": "Fully automatic single-person full-frame MediaPipe; assisted crop/association trials were worse and excluded from primary method. Their development results will be disclosed.",
+  "primary_tests": [
+    "NME complete minus raw",
+    "PCK05 complete minus raw",
+    "angle MAE complete minus raw",
+    "rig angular second differences complete minus raw"
+  ],
+  "additional_comparisons": [
+    "all fixed lag baselines at equal2frame buffering",
+    "zero-buffer baselines reported separately",
+    "constraint removal via mean5",
+    "one-frame gaussian buffering"
+  ],
+  "latency": "2 input frames of deliberate buffering;66.7ms only under assumed30Hz, plus measured computation. No zero-latency claim.",
+  "failure_policy": "Keep all96 frozen test clips. Conditional NME alongside PCK with missing-frame penalties and coverage. Do not tune or drop clips after test access.",
+  "statistics": "5000 paired sequence bootstrap resamples,seed20261202; mean and per-action values; no independent-frame inference.",
+  "split_sha256": "1c63e5d6f28a5beea7d04ac29f7c596e56a71e7ba5e8edf95aa19d72d150f819",
+  "source_sha256": {
+    "confirm.py": "bd805792d007a18024f992cb7b84dd4d95a893cf616d1a6474c6545cccb89785",
+    "infer_target.py": "a1a446ed152cd4304b3be064d36fa808eeb202210a51da8910d51ee3debffda5",
+    "lag_sweep.py": "7868c8a1ea237971b22f56c7d17ddb6283f6bd5a51b0d17a019cbcf5e29f36c3",
+    "motion.py": "a4bff4fcafda7182da4bc2fa15b1f2f8de019e76e02132c759007e7898f3add5"
+  }
+}

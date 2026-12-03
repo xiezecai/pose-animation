@@ -1,0 +1,12 @@
+{
+  "validation": {
+    "clips": 32,
+    "frames": 2055
+  },
+  "final_test": {
+    "clips": 96,
+    "frames": 6777
+  },
+  "sha256": "1c63e5d6f28a5beea7d04ac29f7c596e56a71e7ba5e8edf95aa19d72d150f819",
+  "development_evidence": "Original 60 clips; original test set is no longer confirmatory evidence for the baseline comparison."
+}

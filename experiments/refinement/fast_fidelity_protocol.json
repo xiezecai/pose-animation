@@ -1,0 +1,7 @@
+{
+  "scope": "descriptive analysis of frozen final methods",
+  "selection": "all final tennis serve and baseball pitch clips; both elbows",
+  "eligibility": "at least15 common finite frames and truth angular range at least20degrees",
+  "timing": "absolute source-frame displacement of global maximum; no buffer subtraction",
+  "amplitude_loss": "signed: negative means overshoot, not improvement"
+}

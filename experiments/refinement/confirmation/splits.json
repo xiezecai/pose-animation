@@ -1,0 +1,98 @@
+[
+  {
+    "id": "1129",
+    "action": "jumping_jacks",
+    "nframes": 30,
+    "split": "final_test"
+  },
+  {
+    "id": "1056",
+    "action": "jumping_jacks",
+    "nframes": 30,
+    "split": "final_test"
+  },
+  {
+    "id": "1135",
+    "action": "jumping_jacks",
+    "nframes": 32,
+    "split": "final_test"
+  },
+  {
+    "id": "1126",
+    "action": "jumping_jacks",
+    "nframes": 31,
+    "split": "final_test"
+  },
+  {
+    "id": "1886",
+    "action": "squat",
+    "nframes": 117,
+    "split": "final_test"
+  },
+  {
+    "id": "1690",
+    "action": "squat",
+    "nframes": 142,
+    "split": "final_test"
+  },
+  {
+    "id": "1697",
+    "action": "squat",
+    "nframes": 66,
+    "split": "final_test"
+  },
+  {
+    "id": "1705",
+    "action": "squat",
+    "nframes": 88,
+    "split": "final_test"
+  },
+  {
+    "id": "2185",
+    "action": "tennis_serve",
+    "nframes": 66,
+    "split": "final_test"
+  },
+  {
+    "id": "2247",
+    "action": "tennis_serve",
+    "nframes": 65,
+    "split": "final_test"
+  },
+  {
+    "id": "2326",
+    "action": "tennis_serve",
+    "nframes": 52,
+    "split": "final_test"
+  },
+  {
+    "id": "2146",
+    "action": "tennis_serve",
+    "nframes": 49,
+    "split": "final_test"
+  },
+  {
+    "id": "0095",
+    "action": "baseball_pitch",
+    "nframes": 76,
+    "split": "final_test"
+  },
+  {
+    "id": "0027",
+    "action": "baseball_pitch",
+    "nframes": 115,
+    "split": "final_test"
+  },
+  {
+    "id": "0029",
+    "action": "baseball_pitch",
+    "nframes": 116,
+    "split": "final_test"
+  },
+  {
+    "id": "0156",
+    "action": "baseball_pitch",
+    "nframes": 58,
+    "split": "final_test"
+  }
+]

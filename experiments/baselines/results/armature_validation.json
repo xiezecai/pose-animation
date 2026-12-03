@@ -1,0 +1,7 @@
+{
+  "source": "experiments/baselines/results/final_test/animations/1725_complete.npz",
+  "max_endpoint_error_m": 4.880911306977043e-07,
+  "frames_checked": 163,
+  "bone_count": 15,
+  "rigid_weighted_meshes": 28
+}

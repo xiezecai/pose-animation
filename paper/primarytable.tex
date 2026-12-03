@@ -1,0 +1,11 @@
+\begin{table}[t]\centering\small
+\caption{\textbf{Testing confidence refinement.} Frozen 64-clip test. All methods use the same detector outputs and joint limits. The final two rows ablate individual CGTR terms.}\label{tab:primary}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrr@{}}\toprule
+Method & NME (\%) & PCK (\%) & Var. \\\midrule
+Raw & 4.4635 & 76.57 & 17.346 \\
+One Euro & 4.4734 & 76.50 & 11.869 \\
+Gaussian (5) & 4.3116 & 77.26 & 6.249 \\
+Box (5) & 4.2961 & 77.28 & 5.588 \\
+\textbf{CGTR} & 4.2950 & 77.31 & 5.513 \\
+No conf. weight & 4.2959 & 77.31 & 5.502 \\
+No support gate & 4.2940 & 77.32 & 5.470 \\ \bottomrule\end{tabular}\end{table}
