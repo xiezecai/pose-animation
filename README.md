@@ -101,3 +101,4 @@ CSV/JSON results, split definitions, frozen parameters, code, paper, figures, an
 - [CVPR author kit](https://github.com/cvpr-org/author-kit): manuscript formatting; original template notices are retained.
 
 Data, pretrained models, and third-party templates retain their respective terms. No additional software license is assigned in this repository.
+
