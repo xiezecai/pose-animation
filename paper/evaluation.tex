@@ -1,4 +1,5 @@
 \section{Evaluation protocol}
+I evaluate each stage in the space where its output is used. Visible image annotations measure localization, metric 3D labels measure spatial and proportional error, and the animated character supplies joint angles and world-space foot trajectories.
 \paragraph{Video cohorts.}
 Penn Action supplies visible 2D joint labels for jumping jacks, squats, tennis serves and baseball pitches~\cite{zhang2013actemes}. A 60-clip pilot uses 12 clips to tune causal filters and 48 to evaluate them. Subsequent operator selection uses a shared development set (32 clips, 2,055 frames). Three disjoint tests answer successive questions. The first compares ten filters on 96 clips (6,777 frames). The second evaluates the frozen CGTR parameters on 64 clips (4,045 frames). The third evaluates the frozen event guard and stance correction on sixteen additional clips (1,133 frames, four per action). Fifteen of the sixteen yield poses and fourteen contain persistent contacts. Cohort averages weight clips equally.
 

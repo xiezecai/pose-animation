@@ -1,6 +1,6 @@
 \section{From pose estimates to skeletal motion}
 \label{sec:method}
-CGTR processes image landmarks and root-relative source joints with a two-frame buffer. It combines a short temporal kernel, a causally stabilized reliability signal and a support-dependent correction. The estimator is a pretrained MediaPipe Full Pose Landmarker with one-person video tracking. Its image coordinates support annotation-based evaluation; its world landmarks drive a fifteen-joint character.
+The pretrained MediaPipe Full Pose Landmarker tracks one person per video. CGTR refines its image coordinates for 2D evaluation and its root-relative joints for animation. The retargeting stage converts the refined 3D directions into local rotations. Root translation and leg correction then place the articulated character in the scene.
 
 \subsection{Confidence stabilization and refinement}
 Let $\mathbf x_{t,j}$ be the observation and $v_{t,j}$ its visibility score. The score is stabilized before use as a temporal weight:
