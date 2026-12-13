@@ -19,8 +19,8 @@ V=R/"experiments/refinement"
 teal="#087E80";red="#B34B48";ink="#253648";amber="#B46A28"
 plt.rcParams.update({"font.size":7,"font.family":"DejaVu Sans","pdf.fonttype":42,"axes.spines.top":False,"axes.spines.right":False,"axes.linewidth":.6})
 fig=plt.figure(figsize=(7.05,2.65))
-fig.text(.005,.965,"(a) Video-to-skeleton transfer",weight="bold",fontsize=8.5)
-fig.text(.60,.965,"(b) Preserving foot contact",weight="bold",fontsize=8.5)
+fig.text(.005,.965,"(a) Tennis serve",weight="bold",fontsize=8.5)
+fig.text(.60,.965,"(b) Walking · stance correction",weight="bold",fontsize=8.5)
 # Three original samples, using the same fixed crop as the five-frame plate.
 d=np.load(V/"results/cache/full/2143.npz")
 poses=np.load(V/"results/final/animations/2143_cgtr.npz")["positions"]
@@ -64,7 +64,7 @@ points=d["xy"][end];lo=np.nanmin(points,axis=0);hi=np.nanmax(points,axis=0)
 center=(lo+hi)/2;side=max(hi-lo)*1.15
 ax.set_xlim(center[0]-side*.38,center[0]+side*.38)
 ax.set_ylim(center[1]+side*.55,center[1]-side*.55)
-ax.axis("off");ax.set_title(f"Input {frame}",fontsize=6.7,pad=2)
+ax.axis("off");ax.set_title(f"Frame {frame}",fontsize=7.3,pad=2)
 for col,p,title,color in [(0,baseline,"Fixed root",red),(1,world,"Corrected",teal)]:
  ax=fig.add_axes([.735+col*.135,.48,.115,.40])
  for t in np.unique(np.linspace(start,end,4).astype(int)):
@@ -72,14 +72,15 @@ for col,p,title,color in [(0,baseline,"Fixed root",red),(1,world,"Corrected",tea
   for k in range(1,15):ax.plot(u[[PARENT[k],k]],z[[PARENT[k],k]],color=color,lw=1.6,alpha=.2 if t!=end else 1)
   if t==end:ax.scatter(u[2],z[2],s=23,color=color)
  q=p[end,j];ax.add_patch(Circle((q[0]+.25*q[1],q[2]+offset),.12,fill=False,color=color,lw=1))
- ax.axhline(0,color="#C5CED4",lw=.6);ax.set(xlim=(-.65,.65),ylim=(-.16,1.9),aspect="equal");ax.axis("off");ax.set_title(title,fontsize=6.7,pad=2,color=color)
+ ax.axhline(0,color="#C5CED4",lw=.6);ax.set(xlim=(-.65,.65),ylim=(-.16,1.9),aspect="equal");ax.axis("off");ax.set_title(title,fontsize=7.3,pad=2,color=color)
 ax=fig.add_axes([.675,.14,.305,.245])
 for p,label,color in [(baseline,"Fixed root",red),(world,"Corrected",teal)]:
  displacement=np.linalg.norm(p[run,j]-p[start,j],axis=1)*1000
- ax.plot(run+1,displacement,color=color,lw=1.5,label=label)
+ ax.plot(run+1,displacement,color=color,lw=1.55,ls="--" if label=="Fixed root" else "-",label=label)
 ax.set(xlabel="Segment frame",ylabel="Foot shift (10⁻³ units)",ylim=(-3,105),xticks=[2,4,6,8,10],yticks=[0,50,100])
 ax.tick_params(labelsize=6,pad=1);ax.xaxis.label.set_size(7);ax.yaxis.label.set_size(7)
-ax.grid(axis="y",lw=.4,color="#DFE5E8");ax.legend(loc="upper left",frameon=False,fontsize=5.8,handlelength=1.5,borderpad=.1,labelspacing=.15)
-fig.savefig(R/"paper/figures/overview.pdf",bbox_inches="tight",pad_inches=.04)
+ax.grid(axis="y",lw=.4,color="#DFE5E8");ax.legend(loc="upper left",frameon=False,fontsize=7,handlelength=1.5,borderpad=.1,labelspacing=.15)
+
+fig.savefig(R/"paper/figures/overview.pdf",bbox_inches="tight",pad_inches=.04,dpi=300)
 fig.savefig(R/"docs/assets/overview.png",bbox_inches="tight",pad_inches=.04,dpi=200)
-(R/"output/teaser_selection.txt").write_text(f"Left: Penn Action 2143 frames {list(times+1)}. Right: independent TS1 walking clip, longest detected stance, segment frames {start+1}..{end+1}, ankle {j}, source image {frame} matches the solid final skeletons. Same CGTR local poses in both contact variants; fixed root aligned at contact onset.")
+(R/"output/teaser_selection.txt").write_text(f"Left: Penn Action 2143 frames {(times+1).tolist()}. Right: independent TS1 walking clip, longest detected stance, segment frames {start+1}..{end+1}, ankle {j}, source image {frame} matches the solid final skeletons. Same CGTR local poses in both contact variants; fixed root aligned at contact onset.")

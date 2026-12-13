@@ -9,7 +9,7 @@ A single-author course research project on video-driven skeletal animation. The 
 
 ![Figure 1: three tennis-serve frames and reconstructed skeletons on the left; a walking input frame, fixed-root and contact-corrected poses, and shared foot-displacement curves on the right](docs/assets/overview.png)
 
-**Figure 1. From video poses to stable skeletal animation.** **(a)** Three frames (11, 30, and 49) from Penn Action tennis serve 2143, with estimated 2D landmarks above the corresponding CGTR-driven 3D skeletons. **(b)** A separate TS1 walking segment: original frame 960 appears beside fixed-root and contact-corrected reconstructions of the same refined pose. The solid skeletons match the input frame; faded skeletons show earlier poses in the detected stance interval. Below, the red and teal curves share one axis and compare foot displacement from contact onset.
+**Figure 1. From video poses to stable skeletal animation.** **(a)** Three frames (11, 30, and 49) from Penn Action tennis serve 2143, with estimated 2D landmarks above the corresponding CGTR-driven 3D skeletons. **(b)** A separate TS1 walking segment: original frame 960 appears beside fixed-root and contact-corrected reconstructions of the same refined pose. The solid skeletons match the input frame; faded skeletons show earlier poses in the detected stance interval. Below, the dashed red and solid teal curves share one axis and compare foot displacement from contact onset.
 
 ## Method
 
@@ -30,7 +30,11 @@ A single-author course research project on video-driven skeletal animation. The 
 | Additional contact confirmation | On 14 eligible clips out of 16, thresholded slip falls **40.56% → 0%** under a shared hysteretic mask; under the original mask, **51.04% → 12.51%** |
 | Software display latency | Median **88.0 ms**, P95 **90.0 ms**, including two-frame buffering; CPU / llvmpipe rendering |
 
-The [paper](output/pose_animation_paper.pdf) contains eight main pages, twenty references, and an appendix. The [experiment index](EXPERIMENTS.md) maps every figure, table, and experimental group to code and result files.
+![Figure 3. Paired bootstrap intervals and clip-level effects by action](docs/assets/effects.png)
+
+**Figure 3. CGTR versus matched-look-ahead filters.** The top row shows the mean difference and 95% paired bootstrap interval. The bottom row compares each clip with Box (5). Negative values favor CGTR. Angular variation falls in **53/64** clips (82.8%), NME falls in **30/64** (46.9%), and **22/64** improve on both. For squats these counts diverge most sharply, with 15 of 16 improving in continuity and 3 of 16 in localization. [Per-clip differences](experiments/refinement/results/final/paired_clips.csv)
+
+The [paper](output/pose_animation_paper.pdf) contains eight main pages, twenty references, and an appendix covering joint mapping, temporal controls, corruption trials, and streaming equivalence. The [experiment index](EXPERIMENTS.md) maps every figure, table, and experimental group to code and result files.
 
 ## Repository layout
 
@@ -55,7 +59,7 @@ MANIFEST.sha256              Checksums of release files
 
 ## Build the paper
 
-Only Python 3, pdfLaTeX, and BibTeX are needed; the figures are included. No dataset is required.
+The build uses Python 3, pdfLaTeX, BibTeX, and CJKutf8 with the gbsn font for the Chinese first-page header. The figures are included. No dataset is required.
 
 ```bash
 python scripts/build_paper.py
@@ -86,9 +90,10 @@ CSV/JSON results, split definitions, frozen parameters, code, paper, figures, an
 ## Figures and animation
 
 - `scripts/figures/contact_comparison.py`: combined video-to-skeleton and contact-correction overview.
-- `scripts/figures/quantitative.py`: paired intervals, sensitivity, fast motion, and geometry.
-- `scripts/figures/geometry.py`: skeleton hierarchy, walking plate, result tables, and latency.
-- `scripts/figures/metric_pose.py`: 3D reference projections.
+- `scripts/figures/method.py`: CGTR weights, support gate, and target hierarchy (Figure 2).
+- `scripts/figures/quantitative.py`: paired intervals and per-clip differences, sensitivity, fast motion, and geometry (Figures 3–5 and 7).
+- `scripts/figures/geometry.py`: walking reconstruction, root path, and latency (Figures 8–9).
+- `scripts/figures/metric_pose.py`: 3D reference projections and joint residuals (Figure 6).
 - `scripts/figures/render_walk.py`: Blender render samples.
 
 [Walking preview](experiments/refinement/output/locomotion_preview.gif) · [Blender character](experiments/refinement/output/rigged_character.blend)

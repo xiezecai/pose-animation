@@ -1,6 +1,6 @@
 from pathlib import Path
 import bpy
-root=Path(__file__).resolve().parents[1]
+root=Path(__file__).resolve().parents[2]
 scene=bpy.context.scene
 scene.cycles.samples=16
 scene.render.resolution_percentage=75

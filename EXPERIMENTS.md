@@ -1,6 +1,6 @@
 # 实验、图表与文件索引
 
-本文所有统计来自已有实验；目录整理与作者修订没有重新选择参数或改动实验数值。表中路径均相对于仓库根目录。
+论文正文 8 页，含 9 张图和 3 张表。参考文献和附录各 1 页。表中路径均相对于仓库根目录。
 
 ## 实验索引
 
@@ -29,17 +29,33 @@
 | 编号 | 图文件 / 表源码 | 内容 |
 |---|---|---|
 | Figure 1 | `paper/figures/overview.pdf` | (a) 发球第 11、30、49 帧与骨架；(b) 独立行走片段第 960 帧、固定根 / 接触修正骨架及同轴脚部位移曲线 |
-| Figure 2 | `paper/figures/hierarchy.pdf` | 骨架层级与关节限位 |
-| Figure 3 | `paper/figures/effects.pdf` | CGTR 与同延迟基线的配对差异 |
-| Figure 4 | `paper/figures/support.pdf` | σ 与人工遮挡敏感性 |
-| Figure 5 | `paper/figures/fast.pdf` | 网球发球 / 棒球投球角度轨迹 |
-| Figure 6 | `paper/figures/metric.pdf` | 三维真值与估计的正面、侧面投影 |
-| Figure 7 | `paper/figures/geometry.pdf` | 骨长真值误差与滑步对照 |
-| Figure 8 | `paper/figures/walking.pdf` | Blender 行走与根轨迹 |
-| Figure 9 | `paper/figures/latency.pdf` | 完整软件显示循环延迟 |
+| Figure 2 | `paper/figures/hierarchy.pdf` | 五帧权重、置信度门控与骨架层级 |
+| Figure 3 | `paper/figures/effects.pdf` | 同延迟配对区间与四类动作逐视频分布 |
+| Figure 4 | `paper/figures/support.pdf` | 五点 σ 敏感性与不同扰动时长下的误差和连续性 |
+| Figure 5 | `paper/figures/fast.pdf` | 发球与投球的肘角轨迹及 CGTR 相对 Box (5) 的角度差 |
+| Figure 6 | `paper/figures/metric.pdf` | 三维真值与估计的双视图、关节残差和单帧 MPJPE |
+| Figure 7 | `paper/figures/geometry.pdf` | 分被试骨长误差与两种触地掩码下的逐视频滑步对照 |
+| Figure 8 | `paper/figures/walking.pdf` | Blender 行走帧与对应的等比例根轨迹 |
+| Figure 9 | `paper/figures/latency.pdf` | 逐帧显示延迟、中位数与第 95 百分位 |
 | Table 1 | `paper/legacytable.tex` | 96 段同延迟基线 |
 | Table 2 | `paper/primarytable.tex` | 64 段最终方法与消融 |
-| Table 3 | `paper/character.tex` | 四个测试被试的 MPJPE / MPJVE |
+| Table 3 | `paper/character.tex` | 四名测试被试的 MPJPE、TS6 的 MPJVE 及有效样本数 |
+
+## Figure 3 的逐视频结果
+
+[配对差值 CSV](experiments/refinement/results/final/paired_clips.csv) 由 [绘图脚本](scripts/figures/quantitative.py) 按动作和视频编号配对 [原始结果](experiments/refinement/results/final/per_sequence.csv)。两项差值均为 CGTR 减去 Box (5)，负值表示改善。NME 差值以百分点计，关节角变化量差值以度/帧²计。上排为均值及 95% 配对自助法置信区间，下排菱形为各动作均值。
+
+| 动作 | 视频数 | NME 降低 | 关节角变化量降低 |
+|---|---:|---:|---:|
+| 开合跳 | 16 | 8 | 14 |
+| 深蹲 | 16 | 3 | 15 |
+| 网球发球 | 16 | 9 | 13 |
+| 棒球投球 | 16 | 10 | 11 |
+| 合计 | 64 | 30 | 53 |
+
+22 段视频两项同时改善。关节角变化量差值的中位数为 −0.065，四分位区间为 [−0.132, −0.027]。NME 差值的均值为 −0.00105 个百分点，中位数为 +0.00017 个百分点。相同前瞻帧数下，改善主要体现在骨骼动作连续性上。
+
+附录 A、B 记录关节映射、骨长参数、基线与区间估计。附录 C、D 分别记录受扰动时的开发试验和流式输出一致性核验。
 
 ## 数据划分与冻结记录
 

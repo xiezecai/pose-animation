@@ -15,13 +15,13 @@ Scores are clipped to $[\epsilon,1]$; initialization uses the first clipped scor
 q_{t,j}=|W_t|^{-1}\sum_{s\in W_t}c_{s,j},\\
 \hat{\mathbf x}_{t,j}&=\mathbf b_{t,j}+q_{t,j}(\mathbf a_{t,j}-\mathbf b_{t,j}).
 \end{align}
-Low support shrinks the confidence-dependent correction toward the unweighted estimate. This continuous fallback avoids the abrupt per-joint bypass used in the first development variant. If any observation in the window is nonfinite, the original frame is retained.  Final parameters are $h=3$, $\epsilon=0.15$, $\gamma=0.5$ and $\sigma=4$ frames. The support gate is evaluated separately through an ablation that sets $q=1$.
+As Fig.~\ref{fig:tree}a,b illustrates, low support shrinks the confidence-dependent correction toward the unweighted estimate. This continuous fallback avoids the abrupt per-joint bypass used in the first development variant. If any observation in the window is nonfinite, the original frame is retained.  Final parameters are $h=3$, $\epsilon=0.15$, $\gamma=0.5$ and $\sigma=4$ frames. The support gate is evaluated separately through an ablation that sets $q=1$.
 
 The finite window uses observations through $t+2$. At nominal 30 Hz, buffering contributes 66.7 ms. Confidence stabilization uses past observations only, so it does not extend the future support. Truncated end windows are flushed when the clip ends. Constant signals are preserved. Each emitted position depends on at most two future observations.
 
 \subsection{Skeleton and proportional retargeting}
-\begin{figure}[t]\centering\includegraphics[width=.94\linewidth]{figures/hierarchy.pdf}
-\caption{\textbf{Target hierarchy.} Arrows follow the parent-to-child transform. The pelvis sets the root, and elbow and knee labels give the allowed flexion. The pose is schematic.}\label{fig:tree}\end{figure}
+\begin{figure*}[t]\centering\includegraphics[width=.98\textwidth]{figures/hierarchy.pdf}
+\caption{\textbf{From confidence to joint rotations.} (a) Effective weights for visibility scores $(0.95,0.90,0.15,0.20,0.85)$, initialized at the first score. (b) Mean stabilized confidence $q$ determines the mixture of weighted and uniform estimates. (c) Arrows trace the fifteen-joint hierarchy from the pelvis. Labels mark flexion limits.}\label{fig:tree}\end{figure*}
 Model coordinates $(x,y,z)$ become $(x,-z,-y)$ and are centered at the hip midpoint. The target tree (Fig.~\ref{fig:tree}) contains a pelvis, chest, head, two shoulder--elbow--wrist chains and two hip--knee--ankle chains. Pelvis and chest use landmark midpoints. Segment visibility is inherited conservatively from the corresponding landmarks.
 
 Each filtered source segment defines a unit direction $\mathbf d_{t,j}$. Its world frame $R_{t,j}$ aligns the longitudinal axis with that direction and projects the preceding transverse axis into the new orthogonal plane. Local rotations and target endpoints follow
