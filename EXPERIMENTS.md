@@ -31,11 +31,11 @@
 | Figure 1 | `paper/figures/overview.pdf` | (a) 发球第 11、30、49 帧与骨架；(b) 独立行走片段第 960 帧、固定根 / 接触修正骨架及同轴脚部位移曲线 |
 | Figure 2 | `paper/figures/hierarchy.pdf` | 五帧权重、置信度门控与骨架层级 |
 | Figure 3 | `paper/figures/effects.pdf` | 同延迟配对区间与四类动作逐视频分布 |
-| Figure 4 | `paper/figures/support.pdf` | 五点 σ 敏感性与不同扰动时长下的误差和连续性 |
+| Figure 4 | `paper/figures/support.pdf` | 五点 σ 敏感性及 Box (5)、CGTR、CGTR 加保护的合成扰动对照 |
 | Figure 5 | `paper/figures/fast.pdf` | 发球与投球的肘角轨迹及 CGTR 相对 Box (5) 的角度差 |
 | Figure 6 | `paper/figures/metric.pdf` | 三维真值与估计的双视图、关节残差和单帧 MPJPE |
-| Figure 7 | `paper/figures/geometry.pdf` | 分被试骨长误差与两种触地掩码下的逐视频滑步对照 |
-| Figure 8 | `paper/figures/walking.pdf` | Blender 行走帧与对应的等比例根轨迹 |
+| Figure 7 | `paper/figures/geometry.pdf` | 分被试骨长误差及固定 Box (5) 输入下两种触地掩码的滑步对照 |
+| Figure 8 | `paper/figures/walking.pdf` | CGTR 驱动的 Blender 行走帧与等比例水平根轨迹 |
 | Figure 9 | `paper/figures/latency.pdf` | 逐帧显示延迟、中位数与第 95 百分位 |
 | Table 1 | `paper/legacytable.tex` | 96 段同延迟基线 |
 | Table 2 | `paper/primarytable.tex` | 64 段最终方法与消融 |

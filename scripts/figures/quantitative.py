@@ -66,10 +66,10 @@ sens=pd.read_csv(V/"results/sensitivity_final_summary.csv")
 ax=axs[0];ax.plot(sens.sigma,sens.nme*100,"o-",color=teal,ms=3);ax.set_xscale("log");ax.axvline(4,color=grey,lw=.8,ls="--");ax.text(4.6,4.013,"σ = 4",fontsize=7);ax.set_xticks(sens.sigma,[str(int(x)) for x in sens.sigma]);ax.set(xlabel="Kernel width σ (frames)",ylabel="Development NME (%)");panel(ax,"(a)  Kernel width")
 ev=pd.read_csv(V/"confirmation/event_summary.csv")
 for ax,key,scale,unit,title in zip(axs[1:],["nme","rig_variation"],[100,1],["Confirmation NME (%)","Variation (°/frame²)"],["(b)  Position error","(c)  Angular variation"]):
- for m,lab,col,sty in [("box5","Box (5)",ink,"s--"),("event_0.4_1","Event guard",teal,"o-")]:
+ for m,lab,col,sty in [("box5","Box (5)",ink,"s--"),("cgtr","CGTR",teal,"o-"),("event_0.4_1","CGTR + guard",amber,"^:")]:
   d=ev[ev.method==m];ax.plot(d.duration,d[key]*scale,sty,ms=3,color=col,label=lab)
  ax.set(xlabel="Corruption (frames)",ylabel=unit,xticks=[0,1,3,7]);panel(ax,title)
-axs[1].legend(frameon=False,fontsize=7)
+axs[1].legend(loc="upper left",frameon=False,fontsize=6.8,labelspacing=.23,borderaxespad=.2)
 save(fig,"support")
 
 fig,axs=plt.subplots(2,2,figsize=(7.05,2.60),gridspec_kw={"height_ratios":[3,1]},sharex="col")

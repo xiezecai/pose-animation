@@ -27,8 +27,8 @@ A single-author course research project on video-driven skeletal animation. The 
 | Target continuity | Angular second-difference RMS decreases **68.2%** from raw; versus Box (5), the continuity interval excludes zero but the NME interval crosses zero |
 | 3D reference, MPI-INF-3DHP | CGTR MPJPE **119.79–202.12 mm** across four test subjects; TS6 MPJVE **17.22 mm/frame** |
 | Subject proportions | Fixed design lengths outperform direct monocular calibration against annotated limb lengths |
-| Additional contact confirmation | On 14 eligible clips out of 16, thresholded slip falls **40.56% → 0%** under a shared hysteretic mask; under the original mask, **51.04% → 12.51%** |
-| Software display latency | Median **88.0 ms**, P95 **90.0 ms**, including two-frame buffering; CPU / llvmpipe rendering |
+| Additional contact confirmation | With Box (5) poses on 14 eligible clips out of 16, thresholded slip falls **40.56% → 0%** under a shared hysteretic mask; under the original mask, **51.04% → 12.51%** |
+| Software display latency | Median **88.0 ms**, P95 **90.0 ms**, including two-frame buffering for CGTR and OpenGL skeleton rendering with llvmpipe |
 
 ![Figure 3. Paired bootstrap intervals and clip-level effects by action](docs/assets/effects.png)
 
